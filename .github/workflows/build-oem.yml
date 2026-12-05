@@ -1,0 +1,109 @@
+
+name: Build OEM Firmware
+
+on:
+  workflow_dispatch:
+    inputs:
+      machine:
+        description: '交换机型号'
+        required: true
+        default: 'KEEPLINK_KP_9000_9XHML_X_V3_1'
+        type: string
+      ip:
+        description: '管理IP地址'
+        required: true
+        default: '192.168.2.2'
+        type: string
+      gateway:
+        description: '默认网关'
+        required: true
+        default: '192.168.2.1'
+        type: string
+      netmask:
+        description: '子网掩码'
+        required: true
+        default: '255.255.255.0'
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v6
+
+      - name: Install dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            build-essential pkg-config bison flex \
+            libboost-dev patch bzip2 curl xxd jq \
+            python-is-python3 libjson-c-dev zlib1g-dev
+
+      - name: Cache SDCC toolchain
+        uses: actions/cache@v4
+        with:
+          path: toolchain
+          key: daily-sdcc-ubuntu-24.04-${{ runner.arch }}-${{ hashFiles('sdcc/*') }}
+
+      - name: Configure firmware
+        env:
+          MACHINE: ${{ inputs.machine }}
+          IP: ${{ inputs.ip }}
+          GATEWAY: ${{ inputs.gateway }}
+          NETMASK: ${{ inputs.netmask }}
+        run: |
+          jq -e --arg m "$MACHINE" \
+            'any(.[]; .machine == $m)' \
+            machine/machines.json
+          printf 'ip %s\ngw %s\nnetmask %s\n' \
+            "$IP" "$GATEWAY" "$NETMASK" > config.txt
+          cat config.txt
+
+      - name: Build normal firmware
+        env:
+          MACHINE: ${{ inputs.machine }}
+        run: |
+          make -j"$(nproc)" CI=1 DEBUG= HEALTH= MACHINE="$MACHINE"
+
+      - name: Verify normal firmware
+        env:
+          MACHINE: ${{ inputs.machine }}
+        run: |
+          test "$(stat -Lc %s output/rtlplayground.bin)" -eq 524288
+          "tools/output/$MACHINE/crc_calculator" \
+            -v output/rtlplayground.bin
+
+      - name: Build OEM upgrade firmware
+        run: |
+          make -C installer
+          test -s installer/output/rtlplayground_oem_upgrade.bin
+
+      - name: Prepare artifacts
+        env:
+          MACHINE: ${{ inputs.machine }}
+        run: |
+          mkdir -p dist
+          REV="${GITHUB_SHA:0:12}"
+
+          cp -L output/rtlplayground.bin \
+            "dist/rtlplayground-${REV}-${MACHINE}.bin"
+
+          cp installer/output/rtlplayground_oem_upgrade.bin \
+            "dist/rtlplayground-${REV}-${MACHINE}-OEM.bin"
+
+          cd dist
+          sha256sum *.bin > SHA256SUMS
+          ls -lh
+
+      - name: Upload firmware
+        uses: actions/upload-artifact@v4
+        with:
+          name: RTLPlayground-${{ inputs.machine }}
+          path: dist/
+          if-no-files-found: error
+          retention-days: 30
