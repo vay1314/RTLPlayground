@@ -97,6 +97,7 @@ var LANG = {
         hdr_dirty: "unsaved changes",
         hdr_dirty_t: "Running config differs from startup config",
         hdr_save: "Save to flash",
+        hdr_logout: "Log out",
         hdr_save_t: "Persist running configuration to flash",
         th_auto: "System",
         th_auto_sel: "System (Selenized)",
@@ -135,6 +136,10 @@ var LANG = {
         d_ports: "Port information",
         d_stp: "STP state",
         d_poe: "PoE status",
+        d_poe_on: "Powering",
+        d_poe_waiting: "Waiting for device",
+        d_poe_off: "Disabled",
+        d_poe_unavailable: "Unavailable",
         d_txbad: "TX bad",
         d_rxbad: "RX bad",
         i_host: "Hostname",
@@ -395,7 +400,8 @@ var LANG = {
         sy_port: "Port",
         sy_sesstmo: "Session timeout (s)",
         sy_sesstmo_err: "Session timeout must be 1-65535 s",
-        sy_services_note: "Service state reflects the startup config; runtime state is not readable.",
+        sy_services_note: "The Syslog switch reflects the startup config.",
+        sy_telnet_note: "TCP port 23 uses the administrator password over an unencrypted connection.",
         sy_password: "Admin password",
         sy_newpw: "New password",
         sy_repeat: "Repeat",
@@ -428,8 +434,26 @@ var LANG = {
         sy_reload: "Reload from flash",
         sy_write: "Write to flash",
         sy_unknown_note: "Unknown lines are highlighted before writing.",
+        sy_cfg_backup: "Back up configuration",
+        sy_cfg_import: "Import configuration",
+        sy_cfg_import_note: "Review the imported configuration before writing it to flash. It takes effect after reboot.",
+        sy_cfg_bad_file: "Select a nonempty UTF-8 configuration file.",
+        sy_cfg_reset: "Restore factory defaults",
+        sy_cfg_reset_q: "Restore factory defaults?",
+        sy_cfg_reset_note: "This replaces the saved configuration and restarts the switch. The management address and password may change.",
+        sy_cfg_reset_unknown: "The switch did not confirm the reset. Check whether it restarted before retrying.",
         sy_maint: "Maintenance",
         sy_reboot: "Reboot switch",
+        sy_reboot_schedule: "Scheduled reboot",
+        sy_reboot_repeat: "Repeat",
+        sy_reboot_daily: "Daily",
+        sy_reboot_weekly: "Weekly",
+        sy_reboot_weekdays: "Weekdays",
+        sy_reboot_time: "Local time",
+        sy_reboot_select_days: "Select at least one weekday.",
+        sy_reboot_invalid_time: "Enter a valid time.",
+        sy_reboot_schedule_note: "Runs after the switch clock is synchronized. Save to Flash to keep the schedule after reboot.",
+        sy_reboot_schedule_error: "Could not read the reboot schedule.",
         sy_lang: "Language",
         sy_ip_err: "Invalid IP / netmask / gateway",
         sy_host_err: "Hostname: 1-23 printable characters, no spaces or quotes",
@@ -514,7 +538,7 @@ var LANG = {
     },
     zh: {
         nav_dash: "仪表盘",
-        nav_ports: "端口",
+        nav_ports: "端口设置",
         nav_stp: "生成树",
         nav_stats: "统计",
         nav_vlan: "VLAN",
@@ -608,6 +632,7 @@ var LANG = {
         hdr_dirty: "未保存的更改",
         hdr_dirty_t: "运行配置与启动配置不同",
         hdr_save: "保存到 Flash",
+        hdr_logout: "退出登录",
         hdr_save_t: "将运行配置写入 Flash",
         th_auto: "跟随系统",
         th_auto_sel: "跟随系统 (Selenized)",
@@ -646,6 +671,10 @@ var LANG = {
         d_ports: "端口信息",
         d_stp: "生成树状态",
         d_poe: "PoE 状态",
+        d_poe_on: "供电中",
+        d_poe_waiting: "等待受电设备",
+        d_poe_off: "已关闭",
+        d_poe_unavailable: "状态不可用",
         d_txbad: "TX 错误",
         d_rxbad: "RX 错误",
         i_host: "主机名",
@@ -905,7 +934,8 @@ var LANG = {
         sy_port: "端口",
         sy_sesstmo: "会话超时（秒）",
         sy_sesstmo_err: "会话超时必须为 1-65535 秒",
-        sy_services_note: "服务状态反映启动配置；运行时状态无法读取。",
+        sy_services_note: "Syslog 开关显示启动配置。",
+        sy_telnet_note: "TCP 23 端口使用管理员密码登录，连接为明文。",
         sy_password: "管理员密码",
         sy_newpw: "新密码",
         sy_repeat: "重复输入",
@@ -938,8 +968,26 @@ var LANG = {
         sy_reload: "从 Flash 重新读取",
         sy_write: "写入 Flash",
         sy_unknown_note: "未知行会在写入前高亮显示。",
+        sy_cfg_backup: "备份配置",
+        sy_cfg_import: "导入配置",
+        sy_cfg_import_note: "请检查导入的配置，再写入 Flash。重启后生效。",
+        sy_cfg_bad_file: "请选择非空的 UTF-8 配置文件。",
+        sy_cfg_reset: "恢复出厂",
+        sy_cfg_reset_q: "确认恢复出厂设置？",
+        sy_cfg_reset_note: "这将覆盖已保存的配置并重启交换机。管理地址和密码可能会改变。",
+        sy_cfg_reset_unknown: "交换机未确认恢复出厂。请检查设备是否已重启，再决定是否重试。",
         sy_maint: "维护",
         sy_reboot: "重启交换机",
+        sy_reboot_schedule: "定时重启",
+        sy_reboot_repeat: "重复",
+        sy_reboot_daily: "每天",
+        sy_reboot_weekly: "每周",
+        sy_reboot_weekdays: "星期",
+        sy_reboot_time: "本地时间",
+        sy_reboot_select_days: "请至少选择一天。",
+        sy_reboot_invalid_time: "请输入有效的时间。",
+        sy_reboot_schedule_note: "交换机校时后按本地时间执行。保存到 Flash 可在重启后保留计划。",
+        sy_reboot_schedule_error: "无法读取定时重启设置。",
         sy_lang: "语言",
         sy_ip_err: "IP / 子网掩码 / 网关无效",
         sy_host_err: "主机名: 1-23 个可打印字符，不能包含空格或引号",
@@ -1196,6 +1244,8 @@ var CONF_CMDS = [
     /^gw\s+(\d{1,3}\.){3}\d{1,3}$/,
     /^netmask\s+(\d{1,3}\.){3}\d{1,3}$/,
     /^syslog\s+(on|off)$/,
+    /^telnet\s+(on|off)$/,
+    /^poe port [1-8] (on|off)$/,
     /^syslog\s+ip\s+(\d{1,3}\.){3}\d{1,3}$/,
     /^syslog\s+port\s+\d{1,5}$/,
     /^session\s+\d{1,5}$/,
@@ -1245,6 +1295,7 @@ var CONF_CMDS = [
     /^l2\s+aging\s+\d+$/,
     /^l2\s+static\s+\d{1,2}\s+(?:delete|\d{1,4}\s+[a-fA-F0-9:-]{17}\s+\d{1,2}(?:\s+(?:name=[a-fA-F0-9]{2,80}|[\d.]+))?)$/,
     /^wol\s+schedule\s+[1-8]\s+(?:delete|(?:off|\d{1,4})\s+[a-f0-9:-]{17}\s+(?:auto|\d{1,4})\s+[a-f0-9]{2,62})$/i,
+    /^reboot\s+schedule\s+\d{1,3}\s+\d{1,4}(?:\s+\d{1,2})?$/,
     /^lldp\s+(on|off)$/,
     /^bw\s+(in|out)\s+\d+\s+\S+$/,
     /^storm\s+\d+\s+(bcast|mcast|ucast|umcast)\s+(off|\d+\s+(pps|kbps))$/,
@@ -2034,6 +2085,7 @@ function pollInfo() {
     });
 }
 
+var poePorts = new Map();
 var dashVlans = {};
 var dashStp = {};
 var dashLags = {};
@@ -2052,7 +2104,11 @@ function dashStatus() {
         var rt = p.link && S.rates[p.port - 1] || {};
         cells[0].textContent = portLabel(p);
         cells[1].innerHTML = linkBadge(p);
-        cells[2].textContent = "-";
+        var poe = poePorts.get(p.port);
+        cells[2].textContent = poe
+            ? t(!poe.valid ? "d_poe_unavailable" : poe.on ? "d_poe_on" : poe.admin ? "d_poe_waiting" : "d_poe_off")
+                + (poe.on ? " · " + (poe.v * poe.ma / 1000).toFixed(1) + " W" : "")
+            : "-";
         cells[3].textContent = dashVlans[p.port] || "-";
         cells[4].textContent = rt.txMbps == null ? "-" : rt.txMbps.toFixed(3);
         cells[5].textContent = rt.rxMbps == null ? "-" : rt.rxMbps.toFixed(3);
@@ -2107,6 +2163,15 @@ async function dashLoadVlans() {
     dashVlans = members;
 }
 
+function loadPoePorts() {
+    if (!S.info || S.info.poe !== true) return;
+    return getJSON("/poe.json").then(function(ports) {
+        poePorts = new Map(ports.map(function(port) { return [port.port, port]; }));
+    }).catch(function() {
+        poePorts.forEach(function(port) { port.valid = false; port.on = false; });
+    });
+}
+
 var dashRequest;
 function dashRefresh() {
     if (dashRequest) return dashRequest;
@@ -2114,7 +2179,7 @@ function dashRefresh() {
         pollInfo(), pollStatus()
     ]).then(function() {
         if (curTab === "dash")
-            return Promise.allSettled([dashPollTopology(), dashLoadVlans()]);
+            return Promise.allSettled([dashPollTopology(), dashLoadVlans(), loadPoePorts()]);
     }).then(function() {
         if (curTab === "dash") dashStatus();
     }).finally(function() { dashRequest = null; });
@@ -2143,6 +2208,7 @@ var SPEEDS = [
     ["10m full", "10M full"],
     ["10m half", "10M half"]
 ];
+var COPPER_10G_RATES = [SPEEDS[0], ["10g", "10G"], ["5g", "5G"]].concat(SPEEDS.slice(1));
 var SFPRATES = [
     ["auto", "c_auto"],
     ["10g", "10G"],
@@ -2153,6 +2219,8 @@ var SFPRATES = [
 
 // Map adv strings to dropdown values for forced speed detection
 var SPEED_MAP = {
+    "10G": "10g",
+    "5G": "5g",
     "2.5G": "2g5",
     "1G": "1g",
     "100M-FD": "100m full",
@@ -2175,7 +2243,8 @@ function buildPorts() {
             class: "in",
             id: "pspd" + i
         });
-        (p.isSFP ? SFPRATES : SPEEDS).forEach(function(o) {
+        var rates = p.isSFP ? SFPRATES : (p.copper10G ? COPPER_10G_RATES : SPEEDS);
+        rates.forEach(function(o) {
             spd.appendChild(h("option", {
                 value: o[0],
                 text: speedLabel(o[1])
@@ -2214,6 +2283,9 @@ function buildPorts() {
             max: "16383",
             value: parseInt(p.mtu, 16),
         }));
+        var poeCell = tr.insertCell();
+        poeCell.id = "ppoe" + i;
+        poeCell.textContent = "-";
         tr.insertCell().appendChild(h("button", {
             class: "ctl",
             text: t("c_apply"),
@@ -2223,6 +2295,42 @@ function buildPorts() {
         }));
         S.mtu[i] = parseInt(p.mtu, 16);
     });
+}
+
+function renderPortPoe(p) {
+    var cell = $("ppoe" + (p.port - 1));
+    if (!cell) return;
+
+    var state = !p.isSFP && poePorts.get(p.port);
+    var toggle = cell.querySelector("input");
+    if (toggle && toggle.disabled) return;
+
+    if (!state || !state.valid) {
+        cell.textContent = state ? t("d_poe_unavailable") : "-";
+        return;
+    }
+
+    if (!toggle) {
+        toggle = h("input", {
+            type: "checkbox",
+            "aria-label": t("c_port") + " " + p.port + " PoE",
+            onchange: function() {
+                var enabled = this.checked;
+                this.disabled = true;
+                postCmd("poe port " + p.port + (enabled ? " on" : " off"), true).then(function() {
+                    var updated = poePorts.get(p.port);
+                    if (updated) updated.admin = enabled;
+                }).catch(function(err) {
+                    toast(err.message, "err");
+                }).then(loadPoePorts).finally(function() {
+                    toggle.disabled = false;
+                    renderPortPoe(p);
+                });
+            }
+        });
+        cell.replaceChildren(h("label", {class: "switch"}, [toggle, h("i")]));
+    }
+    toggle.checked = state.admin === true;
 }
 
 function portsStatus() {
@@ -2243,6 +2351,7 @@ function portsStatus() {
         var sel = $("pspd" + i),
             v = p.isSFP ? 0 : (p.adv && p.adv.length === 1 ? SPEED_MAP[p.adv[0]] : "auto");
         if (sel && v && document.activeElement !== sel) sel.value = v;
+        renderPortPoe(p);
     });
 }
 
@@ -2280,7 +2389,10 @@ function applyPort(i) {
 }
 tabHooks.ports = {
     enter: function() {
-        needPorts(portsStatus)
+        needPorts(portsStatus);
+        pollInfo().then(loadPoePorts).then(function() {
+            if (curTab === "ports") portsStatus();
+        }).catch(function() {});
     },
     status: portsStatus,
 };
@@ -4189,11 +4301,15 @@ function loadNetworkPage() {
 }
 
 function loadServicesPage() {
+    var telnet = $("sy-telnet");
+    telnet.disabled = true;
     pollInfo().then(function() {
         var server = (S.info.syslog_server || "").split(":");
         $("sy-sysip").value = server[0] === "0.0.0.0" ? "" : server[0];
         $("sy-sysport").value = server[1] || "";
         $("sy-sesstmo").value = S.info.session_timeout || "";
+        telnet.checked = S.info.telnet === true;
+        telnet.disabled = typeof S.info.telnet !== "boolean";
     }).catch(function() {});
     getText("/config").then(loadStartupServices).catch(function() {});
 }
@@ -4561,6 +4677,15 @@ $("sy-apply").addEventListener("click", function() {
     tabHooks[protocol] = {enter: function() { update(); }};
 });
 
+$("sy-telnet").addEventListener("change", function() {
+    var toggle = this;
+    toggle.disabled = true;
+    postCmd("telnet " + (toggle.checked ? "on" : "off")).catch(function() {
+        toggle.checked = !toggle.checked;
+    }).finally(function() {
+        toggle.disabled = false;
+    });
+});
 $("sy-syslog").addEventListener("change", function() {
     var cmds = [],
         el = this;
@@ -4649,6 +4774,61 @@ $("sy-reboot").addEventListener("click", function() {
     });
 });
 
+var rebootDays = Array.from({length: 7}, function(_, day) {
+    var input = h("input", {type: "checkbox"});
+    var date = new Date(Date.UTC(2024, 0, day + 1)); // January 1 was Monday.
+    var label = new Intl.DateTimeFormat(rtlLang, {weekday: "short", timeZone: "UTC"}).format(date);
+    $("reboot-days").appendChild(h("label", null, [input, document.createTextNode(" " + label)]));
+    return input;
+});
+
+function updateRebootFields() {
+    var mode = $("reboot-mode").value;
+    $("reboot-weekdays").hidden = mode !== "weekly";
+    $("reboot-time").disabled = mode === "off";
+}
+
+async function loadRebootSchedule() {
+    var settings = $("reboot-settings");
+    settings.disabled = true;
+    try {
+        var response = await postCmd("reboot schedule", true);
+        var match = response.body.trim().match(/^(\d+) (\d+) (\d+)$/);
+        if (!match || +match[1] > 127 || +match[2] > 1439 || +match[3] > 59) throw new Error();
+        var days = +match[1], minute = +match[2];
+        $("reboot-mode").value = days === 127 ? "daily" : days ? "weekly" : "off";
+        $("reboot-time").value = String(Math.floor(minute / 60)).padStart(2, "0") + ":" +
+            String(minute % 60).padStart(2, "0") + ":" + match[3].padStart(2, "0");
+        rebootDays.forEach(function(input, day) { input.checked = Boolean(days & (1 << day)); });
+        updateRebootFields();
+        settings.disabled = false;
+    } catch (_) {
+        toast(t("sy_reboot_schedule_error"), "err");
+    }
+}
+
+$("reboot-mode").addEventListener("change", updateRebootFields);
+$("reboot-apply").addEventListener("click", async function() {
+    var mode = $("reboot-mode").value, time = $("reboot-time").value;
+    var days = mode === "daily" ? 127 : mode === "weekly" ? rebootDays.reduce(function(mask, input, day) {
+        return mask | (input.checked ? 1 << day : 0);
+    }, 0) : 0;
+    if (mode === "weekly" && !days) return toast(t("sy_reboot_select_days"), "err");
+    if (days && !time) return toast(t("sy_reboot_invalid_time"), "err");
+    var parts = time.split(":").map(Number);
+    var minute = parts[0] * 60 + (parts[1] || 0);
+    var second = parts[2] || 0;
+    $("reboot-settings").disabled = true;
+    try {
+        await postCmd("reboot schedule " + days + " " + minute + " " + second);
+    } catch (error) {
+        toast(error.message, "err");
+    } finally {
+        $("reboot-settings").disabled = false;
+    }
+});
+tabHooks["system-maintenance"] = {enter: loadRebootSchedule};
+
 var cfgHidden=[];
 function maskConfig(txt){
   var hidden=[];
@@ -4710,6 +4890,51 @@ $("cfgwrite").addEventListener("click", function() {
     } catch (e) {
         toast(e.message, "err");
     }
+});
+$("cfgbackup").addEventListener("click", async function() {
+    this.disabled = true;
+    try {
+        var response = await getText("/config");
+        var config = response.replace(/\0[\s\S]*$/, "");
+        var url = URL.createObjectURL(new Blob([config], {type: "text/plain;charset=utf-8"}));
+        var link = h("a", {href: url, download: "rtlplayground-startup.txt"});
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        setTimeout(function() { URL.revokeObjectURL(url); }, 1000);
+    } catch (error) {
+        toast(error.message, "err");
+    } finally {
+        this.disabled = false;
+    }
+});
+$("cfgimport").addEventListener("click", function() { $("cfgfile").click(); });
+$("cfgfile").addEventListener("change", async function() {
+    var file = this.files[0];
+    this.value = "";
+    if (!file) return;
+    try {
+        var config = new TextDecoder("utf-8", {fatal: true}).decode(await file.arrayBuffer());
+        if (!config.trim() || config.includes("\0")) throw new Error();
+        writeConfig(config, t("cw_title"), false, t("sy_cfg_import_note"));
+    } catch (_) {
+        toast(t("sy_cfg_bad_file"), "err");
+    }
+});
+$("cfgreset").addEventListener("click", function() {
+    var button = this;
+    confirmModal(t("sy_cfg_reset_q"), t("sy_cfg_reset_note"), async function() {
+        button.disabled = true;
+        try {
+            var response = await api("/cmd", {method: "POST", body: "factory-reset"});
+            if (response.ok) toast(t("sy_rebooting"), "ok");
+            else toast(t("t_rejected", {c: t("sy_cfg_reset")}), "err");
+        } catch (_) {
+            toast(t("sy_cfg_reset_unknown"), "err");
+        } finally {
+            button.disabled = false;
+        }
+    });
 });
 var ntpBase = null,
     ntpTimer = null;
@@ -4833,14 +5058,14 @@ var CONF_OVERWRITE = [
     /^dot1x\s+server\b/,
     /^dot1x\s+secret\b/,
     /^port\s+\d{1,2}\b(?!\s+(name|lldp|dot1x)\b)/, /^port\s+\d{1,2}\s+name\b/,
-    /^mirror\b/,
+    /^mirror\b/, /^reboot schedule\b/,
     /^lag\s+\d\b/, /^laghash\s+\d\b/, /^isolate\s+\d{1,2}\b/,
     /^stp\s+(prio|hello|maxage|fwd|txhold|version|pathcost|bpdu)\b/,
     /^stp\s+(port\s+\d{1,2}|lag\s+[1-4])\s+(edge|cost|prio|guard|filter|p2p)\b/,
     /^l2\s+static\s+\d{1,2}\b/, /^wol\s+schedule\s+[1-8]\b/, /^l2\s+aging\b/, /^(igmp|mld)\b/, /^mtu\s+\d{1,2}\b/, /^storm\s+\d{1,2}\s+(bcast|mcast|ucast|umcast)\b/,
     /^acl\s+\d{1,2}\b/, /^acl\s+(meter|field)\s+\d{1,2}\b/, /^acl\s+counter\s+\d{1,2}\s+(mode|width)\b/, /^acl\s+gpio\s+([0-3]|polarity)\b/, /^acl\s+default\b/, /^dhcp\s+snooping\s+trust\b/,
 ];
-var CONF_TOGGLE = [/^(dot1x)\s+(on|off)$/, /^(led (?:panel|ports))\s+(on|off)$/, /^(dhcpd|dhcp snooping)\s+(on|off)$/, /^(syslog)\s+(on|off)$/, /^(ntp)\s+(on|off)$/, /^(stp)\s+(on|off)$/, /^(lldp)\s+(on|off)$/, /^(stp\s+(port\s+\d{1,2}|lag\s+[1-4]))\s+(on|off)$/];
+var CONF_TOGGLE = [/^(poe port [1-8]) (on|off)$/, /^(dot1x)\s+(on|off)$/, /^(led (?:panel|ports))\s+(on|off)$/, /^(dhcpd|dhcp snooping)\s+(on|off)$/, /^(syslog|telnet)\s+(on|off)$/, /^(ntp)\s+(on|off)$/, /^(stp)\s+(on|off)$/, /^(lldp)\s+(on|off)$/, /^(stp\s+(port\s+\d{1,2}|lag\s+[1-4]))\s+(on|off)$/];
 
 function mergeConf(base, texts) {
     var conf = base.slice();
@@ -5629,7 +5854,7 @@ function startPage() {
     if (!TABS.some(function(tb) {
             return tb.id === id
         })) id = "dash";
-    if (id !== "dash") pollInfo().catch(function() {});
+    if (id !== "dash" && id !== "ports") pollInfo().catch(function() {});
     showTab(id);
     getText("/cmd_log").then(function(x) {
         x = x.replace(/\0[\s\S]*$/, "").trim();

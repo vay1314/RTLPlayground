@@ -7,6 +7,9 @@ The following devices have been tested and are fully working:
 | Binardat | 2G06-04210GSM   | No      | [PCB-SWTG024AS-A-2.0.1](devices/20240111.md)                                          | 16M   | 4 + 2 |
 | Davuaz   | Da-K6501W       | No      | [PCB-K0501W-V2.0](devices/PCB-K0501W-V2.0.md)                                         |       | 5 + 1 |
 | DOTX     | DX-1009N        | No      | [PCB-SWTG118AS-V1.0-11430](devices/PCB-SWTG118AS-V1.0-11430.md)                       | 0.5M  | 8 + 1 |
+|          | ZX-SWTG018AS    | No      | [PCB-SWTG118AS-V1.0-11430](devices/PCB-SWTG118AS-V1.0-11430.md)                       | 256 KiB factory, 4 MiB tested | 8 + 1 |
+| DQ       | DQ-SH1204       | No      | [PCB-K0402W-V2.0](devices/PCB-K0402W-V2.0.md)                                         | 2M    | 4 + 2 |
+| FOXNEO   | FNS-1200        | No      | [PCB-K0402W-V3.0](devices/PCB-K0402W-V3.0.md)                                         | 2M    | 4 + 2 |
 | FOXNEO   | FNS-1200P       | No      | [PCB-K0402W-U13-V2.0](devices/PCB-K0402W-U13-V2.0.md)                                 | 2M    | 4 + 2 |
 | Goalake  | IG108           | No      | [PB-2132](devices/PB-2132.md)                                                         | 4M    | 8 + 1 |
 | Goalake  | IG204           | No      | [PB-2131](devices/PB-2131.md)                                                         | 4M    | 4 + 2 |
@@ -33,6 +36,7 @@ The following devices have been tested and are fully working:
 | Horaco   | ZX310S-4T2XH    | Yes     | [PCB-SL310S-4T1T1X-V1.0.1-24107](devices/PCB-SL310S-4T1T1X-V1.0.1-24107.md)           | 2M    | 5 + 1 |
 | Horaco   | ZX310S-4T2XT    | Yes     | [PCB-310S-4T2XT-V1.0.0_22273](devices/PCB-310S-4T2XT-V1.0.0_22273.md)                 | 2M    | 6     |
 | JOJOLINK | JL-MS206F-25G   | Yes     | [SR-S25G2206F-N-V1.2](devices/SR-S25G2206F-N-V1.2.md)                                  | 2M    | 4 + 2 |
+| keepLINK | KP-9000-4GHML   | Yes     | [2M-PCB79-4GH-V1.1](devices/2M-PCB79-4GH-V1.1.md)                                      | 2M    | 4 + 0 |
 | keepLINK | KP-9000-6XH-X2  | No      | [2M-PCB43-V1.2](devices/2M-PCB43-V1.2.md)                                             |       | 4 + 2 |
 | keepLINK | KP-9000-6XH-X2  | No      | [2M-PCB43-V2.1](devices/2M-PCB43-V2.1.md)                                             |       | 4 + 2 |
 | keepLINK | KP-9000-6XHML-X2| Yes     | [2M-PCB43-V1.2](devices/2M-PCB43-V1.2.md)                                             |       | 4 + 2 |
@@ -60,6 +64,7 @@ The following devices have been tested and are fully working:
 | Ruiying  | RY-5GT-1SX      | No      | [FG-5GT-1SX_V1.1](devices/FG-5GT-1SX_V1.1.md)                                         | 4M    | 5 + 1 |
 | Ruiying  | RY-8GT-1SX      | No      | [FG-8GT-1SX](devices/FG-8GT-1SX.md)                                                   | 1M    | 8 + 1 |
 | SICSOLINK| SL-G0402F       | No      | [PCB-K0402W-V3.0](devices/PCB-K0402W-V3.0.md)                                         |       | 4 + 2 |
+| Sirivision | SR-S25G2106F  | Yes     | [S25G2106FP V1.1](devices/S25G2106FP_V1.1.md)                                         | 2M    | 5 + 1 |
 | Sirivision | SR-S25G2109F  | Yes     | [S25G1109FP V1.3](devices/S25G1109FP_V1.3.md)                                         | 2M    | 8 + 1 |
 | Sirivision | SR-S25G2206F  | No      | [SR-S25G2206F-N-V1.2](devices/SR-S25G2206F-N-V1.2.md)                                 | 2M    | 4 + 2 |
 | Sodola   | SL-SWTG124AS-D  | Yes     | [PCB-SWTG024AS-V2.0-17452](devices/PCB-SWTG024AS-V2.0-17452.md)                       | 2M    | 4 + 2 |
@@ -74,6 +79,7 @@ The following devices have been tested and are fully working:
 | TP-Link  | TL-SG108S-M2    | No      | [2000000873](devices/2000000873.md)                                                   | 2M    | 8 + 0 |
 | TRENDnet | TEG-S562        | No      | [270-NB1-MS206B004A1_REV.A1](devices/270-NB1-MS206B004A1_REV.A1.md)                   | 2M    | 4 + 2 |
 | UGREEN   | CM753           | No      | [CM753-35048 A1](devices/UGREEN-CM753.md)                                               | 3 × 2 MiB | 5 + 1 |
+| UGREEN   | CM754           | No      | [CM754-35049 A1](devices/UGREEN-CM754.md)                                               | 2 MiB (U2) | 8 + 1 |
 | Vimin    | S250402-N       | No      | [SR-S25G2206F-N-V1.2](devices/SR-S25G2206F-N-V1.2.md)                                 | 2M    | 4 + 2 |
 | Xiaomi   | SW-106T-A       | No      | [MD09HT V30](devices/MD09HT_V30.md)                                                  | 1M    | 4 + 2 |
 | XikeStor | SKS3200-4E2X    | Yes     | [PCB-SWTG024AS-V2.1.0_19023](devices/PCB-SWTG024AS-V2.1.0_19023.md)                   | 2M    | 4 + 2 |
@@ -93,9 +99,9 @@ alone does not identify the wiring.
 
 Other device based on RTL8372/3 that may work are described here: [Up-N-Atoms 2.5 GBit RTL Switch hacking guide](https://github.com/up-n-atom/SWTG118AS)
 
-Many of the RTL8372/3 devices come in versions with PoE support. The RTLPlayground usually also
-works on these, however, no support for configuring PoE is provided, simply because these
-devices usually just provide PoE on all ports without further configuration possibilitites.
+The [keepLink KP-9000-9XHPML-X V3.1 PoE profile](poe-rtl8238b.md)
+supports software control of its RTL8238B controllers. Other PoE models
+may manage port power in hardware or through a separate controller.
 
 The following forum also discusses this type of switches: [ServeTheHome](https://forums.servethehome.com/index.php?threads/horaco-2-5gbe-managed-switch-8-x-2-5gbe-1-10gb-sfp.41571/)
 
@@ -112,8 +118,12 @@ Experimental PR #561 profiles and validation status: [Lianguo and SEEKER](adapte
 
 Build-verified board profiles awaiting hardware testing
 
+- [Ruiying RY-5GT-1SX-POE (5GT1SX V1.1)](devices/FG-5GT-1SX_V1.1.md#ry-5gt-1sx-poe)
+- [Hisource Hi-K0501WS (PCB-K0501W-V1.0)](devices/PCB-K0501W-V1.0.md)
+- [Tenda TEM2005D (10061921 V1.1)](devices/10061921-V1.1.md)
 - [Lianguo HYWS-SGT0108S V1.03](devices/2G5F_10G_V1.03.md)
 - [DOTX DX-1006N](devices/DOTX_DX_1006N.md)
+- [ZX-SWTG015AS (PCB-SWTG115AS-V1.0-11639)](devices/PCB-SWTG115AS-V1.0-11639.md)
 - [iKuai IK-S3009MT](devices/IK-S3009MT.md)
 - [GRJ-4GT-2SX](adapted_targets.md)
 - [Sirivision SR-S25G1006-N](devices/S25G2006P-N-V1.1.md)

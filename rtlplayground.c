@@ -34,6 +34,8 @@
 #include "machine.h"
 #include "phy.h"
 #include "syslog.h"
+#include "poe.h"
+#include "telnetd.h"
 #include "dns.h"
 #include "ping.h"
 #include "ntp.h"
@@ -255,6 +257,8 @@ extern __xdata uint16_t slen;
 
 void write_char_no_syslog(char c)
 {
+	if (telnet_capture)
+		telnet_capture_char(c);
 	/* Capturing sits here rather than in write_char() so that the messages
 	 * printed through print_string_no_syslog() are captured too: those are
 	 * the replies of the syslog commands, which must not generate a syslog
@@ -1286,6 +1290,7 @@ static void handle_tick(void)
 			dhcp_snoop_tick();
 		dhcpd_tick();
 		wol_tick();
+		scheduled_reboot_tick();
 		link_irq = 1;
 		// Age the ARP cache: uip_arp_timer() expects a 10 s cadence
 		if (++arp_age_secs >= 10) {
@@ -1853,6 +1858,9 @@ void main(void)
 	early_boot_handle_button();
 
 	leds_control_init();
+#ifdef POE_PRESENT
+	poe_bringup();
+#endif
 	execute_config();
 	// After the config so the entry lands in the final management VLAN
 	port_l2_static_mgmt(uip_ethaddr.addr, management_vlan, false);

@@ -22,6 +22,9 @@ __xdata uint16_t session_timeout = SESSION_TIMEOUT_DEFAULT;
 
 #define CMARK_S 6
 
+#include "telnetd.h"
+#include "poe.h"
+
 #pragma codeseg BANK1
 #pragma constseg BANK1
 
@@ -105,6 +108,7 @@ void httpd_init(void) __banked
 	config_upload = 0; // xdata is not zeroed by the startup code
 	// Start listening to port 80
 	uip_listen(HTONS(80));
+	telnetd_init();
 	// Not through uip_conn: it only points at a connection while uIP is
 	// handling one, and nothing has set it yet at init time.
 	for (uint8_t i = 0; i < UIP_CONNS; i++)
@@ -628,8 +632,16 @@ static void handle_firmware_fragment(__xdata uint8_t *p)
 
 static void run_cmd_body(__xdata uint8_t *body)
 {
-	uint16_t hdr_len = strtox(outbuf, HTTP_RESPONSE_TXT);
+	uint16_t hdr_len;
 
+	if (content_length == sizeof("factory-reset") - 1 && is_word(body, "factory-reset")) {
+		flash_default_config();
+		slen = strtox(outbuf, "HTTP/1.1 200 OK\r\nContent-Length: 0\r\n\r\n");
+		uip_conn->appstate.fw_reset_pending = 1;
+		return;
+	}
+
+	hdr_len = strtox(outbuf, HTTP_RESPONSE_TXT);
 	slen = hdr_len;
 	cmd_capture = 1;
 	execute_commands(body);
@@ -780,6 +792,10 @@ void handle_post(uint16_t body_off)
 		// Find end of request header
 		boundary[0] =NUL;
 		p = scan_header(p);
+		if (!strcmp(request_path, "logout")) {
+			session_logout();
+			return;
+		}
 		dbg_string("Boundary: >"); dbg_string_x(boundary); dbg_string("<\n");
 		if (!*p || !content_type) {
 			dbg_string("Bad Request!\n");
@@ -880,6 +896,10 @@ static void tx_send(uint16_t len)
 
 void httpd_appcall(void)
 {
+	if (uip_conn->lport == HTONS(TELNET_PORT)) {
+		telnetd_appcall();
+		return;
+	}
 	__xdata struct httpd_state * __xdata s = &(uip_conn->appstate);
 
 	dbg_char('P');
@@ -949,9 +969,8 @@ void httpd_appcall(void)
 			cont_addr += slen;
 			s->tstate = TSTATE_TX;
 		} else if (s->fw_reset_pending) {
-			// The upload verdict has been fully ACKed by the client;
-			// now it is safe to reset and apply the staged image
-			print_string("Resetting to apply update\n");
+			// The client has acknowledged the response.
+			print_string("Resetting switch\n");
 			reset_chip();
 		}
 	} else if (uip_newdata() && s->tstate == TSTATE_POST) {
@@ -1036,6 +1055,10 @@ newdata:
 				send_sfp_modules();
 			} else if (!strcmp(q, "/traffic.json")) {
 				send_traffic(!query_args || !is_word(query_args, "errors=0"));
+#ifdef POE_PRESENT
+			} else if (!strcmp(q, "/poe.json")) {
+				send_poe();
+#endif
 			} else if (!strcmp(q, "/information.json")) {
 				send_basic_info();
 			} else if (!strcmp(q, "/vlan.json")) {

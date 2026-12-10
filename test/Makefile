@@ -53,7 +53,7 @@ TESTS = $(BUILDDIR)/test_cmd_editor \
 # stands in for the two headers a firmware build generates.
 TABLE_ENV = support.c hw_mock.c env_tables.c $(SRCROOT)/cmd_editor.c \
             $(SRCROOT)/rtl837x_port.c $(SRCROOT)/httpd/page_impl.c \
-            $(SRCROOT)/httpd/html_out.c $(SRCROOT)/machine.c
+            $(SRCROOT)/httpd/html_out.c $(SRCROOT)/httpd/page_maintenance.c $(SRCROOT)/machine.c
 
 all: run stp
 
@@ -130,7 +130,7 @@ $(BUILDDIR)/test_httpd_tx: LDFLAGS += -Wl,--gc-sections
 $(BUILDDIR)/test_httpd_tx: test_httpd_tx.c $(SRCROOT)/httpd/httpd.c $(SRCROOT)/uip/uip.c $(SRCROOT)/timer.c $(SRCROOT)/dhcp.c $(SRCROOT)/uip/uip_arp.c | $(BUILDDIR)
 	$(CC) $(CFLAGS) $(filter %.c,$^) -o $@ $(LDFLAGS)
 # the login sessions httpd.c calls into
-$(BUILDDIR)/test_httpd_tx: $(SRCROOT)/httpd/sessions.c
+$(BUILDDIR)/test_httpd_tx: $(SRCROOT)/httpd/sessions.c $(SRCROOT)/telnetd.c
 
 # CPU VLAN initialization with full and reduced user-port ranges.
 $(BUILDDIR)/test_cpu_vlan_restricted: CFLAGS += -DMACHINE_MAX_PORT=7
@@ -146,7 +146,7 @@ $(BUILDDIR)/test_wol: test_wol.c $(SRCROOT)/wol.c $(SRCROOT)/wol.h | $(BUILDDIR)
 
 SNMP_ENV = $(SRCROOT)/snmp.c $(SRCROOT)/snmp_control.c $(SRCROOT)/httpd/httpd.c \
            $(SRCROOT)/httpd/sessions.c $(SRCROOT)/uip/uip.c $(SRCROOT)/uip/uip_arp.c \
-           $(SRCROOT)/dhcp.c $(SRCROOT)/timer.c
+           $(SRCROOT)/dhcp.c $(SRCROOT)/timer.c $(SRCROOT)/telnetd.c
 $(BUILDDIR)/test_snmp: test_snmp.c test_httpd_tx.c snmp_setup.h snmp_wire_fixtures.h $(SNMP_ENV) | $(BUILDDIR)
 	$(CC) $(CFLAGS) -DMACHINE_MAX_PORT=8 -DSNMP_TEST_NINE -ffunction-sections -fdata-sections \
 		test_snmp.c $(SNMP_ENV) -o $@ $(LDFLAGS) -Wl,--gc-sections

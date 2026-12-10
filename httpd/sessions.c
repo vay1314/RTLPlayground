@@ -5,14 +5,14 @@
  * With a single one, logging in from a second browser (or a phone) ended the
  * first browser's session at its next request.
  *
- * This sits in bank 3: the web server's own bank is full, so httpd.c only
+ * This sits in bank 5: the web server's own bank is full, so httpd.c only
  * calls in here. It shares three things with httpd.c: the cookie value it
  * parsed (session), the time read for the request (now) and the result
  * (authenticated); the reply is written to outbuf at slen.
  */
 
-#pragma codeseg BANK3
-#pragma constseg BANK3
+#pragma codeseg BANK5
+#pragma constseg BANK5
 
 #include <stdint.h>
 #include "rtl837x_common.h"
@@ -37,6 +37,18 @@ static __xdata uint8_t ss_hit;
 static __code const char ss_hex[] = "0123456789abcdef";
 /* What may follow a cookie value: ';' separates cookies in a Cookie header */
 static __code const char ss_end[] = " \t:?=\n\r;";
+
+void session_logout(void) __banked
+{
+	if (authenticated) {
+		session_id[ss_hit][0] = NUL;
+		authenticated = 0;
+	}
+
+	slen = strtox(outbuf, "HTTP/1.1 303 See Other\r\nLocation: /login.html\r\n"
+		"Set-Cookie: session=; Path=/; Max-Age=0; SameSite=Strict\r\n"
+		"Cache-Control: no-store\r\nContent-Length: 0\r\n\r\n");
+}
 
 /* Leaf function, so the compiler keeps its 32-bit scratch in the overlay
  * rather than in internal RAM. */

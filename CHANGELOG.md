@@ -36,6 +36,39 @@
 
 ## Fixed
 
+- LEDs
+  - ZX-SWTG015AS (PCB-SWTG115AS-V1.0-11639): a 1G copper link lit two LEDs, the
+    green one plus the amber one, because the board inherited the DX-1006N LED
+    set 0 where `LED0` was driven with `LEDS_LINK | LEDS_ACT` for every speed and
+    1G was additionally assigned to `LED2`. The board now has its own definition
+    that lights exactly one LED per speed and blinks it with traffic: green at
+    2.5G on `LED0`, amber at 1G, 500M, 100M and 10M on `LED2`. `LED1`, which the
+    factory dump configured for 2.5G, does not drive a pad on this PCB. The SFP+
+    LED set is unchanged. The register state was verified on hardware with
+    `regset 6548 00000141`. #22
+  - MIMC D4S2TX (PCB-K0402W-V3.0): the copper port LEDs showed green at 1G/100M
+    and amber at 2.5G. On this PCB the amber pad is `LED0` and the green pad is
+    `LED1`, opposite to the older K0402W V1/V2 boards, and `LED2` does not drive
+    a visible LED. LED set 0 now lights amber at 1G, 100M and 10M on `LED0` and
+    green at 2.5G on `LED1`, both blinking with traffic. The SFP+ LED set is
+    unchanged. The register state was verified on hardware with
+    `regset 6548 01410174`. #21
+
+- SFP ports
+  - Ruiying RY-4GT-2SX (PCB marking `FG-4GT-2SX_V2.0`): a 1G or 2.5G module in
+    the right SFP cage (physical port 6, SerDes 0) linked (1000M for a 1G module, 2.5G
+    for a 2.5G one) but passed no
+    traffic, while the same module worked in the left cage. The SerDes reported
+    `SIG_OK` and `SYNC_OK`, the MAC kept transmitting, and the receive side
+    stayed at zero, so it looked like a dead VLAN or a broken module. The 8B/10B
+    receive pair of SDS 0 is inverted on this PCB just like SDS 1, and the board
+    init only set that bit for SDS 1, so the receiver decoded an inverted bit
+    stream and dropped every frame before the MAC counters. The board's init hook
+    now sets the SDS 0 receive polarity as well (`sds 0` page `0x00` register
+    `0x00` bit 9), the same way `PCB_K0402W_V3_0` does it. Verified on hardware with a 1G and a
+    2.5G GPON stick: with the bit cleared `RxGood` freezes and the module stops
+    answering, with the bit set `RxGood` climbs with the traffic.
+
 - 10G RJ45 ports (RTL8261BE)
   - On the Hasivo S600WP-4GT-2XGT-SE the ports linked but received nothing. They now receive at 1G,
     2.5G, 5G and 10G.

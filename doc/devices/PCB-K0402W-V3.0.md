@@ -9,6 +9,17 @@ of the device just above the big label, might be covered by a QC sticker.
 
 ### Brands
 
+* FOXNEO FNS-1200 (non-PoE; different PCB from the FNS-1200P)
+
+  On the tested FNS-1200, the front-panel selector in the **VLAN** position
+  boots RTLPlayground when it is installed on that side. In the other position,
+  the switch continued forwarding traffic and the RTLPlayground web UI was
+  unavailable.
+
+  <img src="photos/PCB-K0402W-V3.0/FOXNEO_FNS-1200_label.jpg" width="400" />
+
+  <img src="photos/PCB-K0402W-V3.0/FOXNEO_FNS-1200_flash.jpg" width="400" />
+
 * Hisource Hi-K0402WS
 
 <img src="photos/PCB-K0402W-V3.0/HiSource_HI-K0402WS.jpg" width="300" />
@@ -44,6 +55,20 @@ For the initial flash (at least with flashrom), the bin file produced by the bui
 - All four 2.5GBASE-T RJ45 ports at 10/100/1000/2500 Mbps  
 - Both SFP ports supporting 1G, 2.5G and 10G modules 
 - LEDs
+
+### RJ45 LED colors (MIMC D4S2TX, #21)
+
+The four copper ports have an amber LED driven by `LED0` and a green LED
+driven by `LED1`; `LED2` and `LED3` do not drive pads on this PCB. This is the
+opposite of the older PCB-K0402W V1/V2 definitions, which put 2.5G on `LED0`
+and 1G/100M on `LED2`. LED set 0 now lights amber at 1G, 100M and 10M and
+green at 2.5G, both blinking with traffic. The SFP+ LED set is unchanged.
+
+The corresponding registers for LED set 0 are `0x6548 = 0x01410174`,
+`0x6544 = 0x00000000` and `0x6528 = 0x00010000`. They were verified on the
+reporter's hardware with `regset 6548 01410174`, `regset 6544 0` and
+`regset 6528 00010000`: 1G/100M now light amber and 2.5G lights green. A
+reboot restores the previous values.
 
 ### PCB overview
 

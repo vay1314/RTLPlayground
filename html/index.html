@@ -75,6 +75,7 @@ a{color:var(--ac);text-decoration:none}
 }
 #burger{display:none;background:none;border:0;cursor:pointer;padding:4px}
 #ttitle{font-size:16px;font-weight:650;min-width:120px}
+.top-actions{display:flex;gap:inherit;margin-left:auto;align-items:center}
 #dirty{
   display:none;font-size:12px;font-weight:600;color:var(--warn);
   border:1px solid var(--warn);border-radius:20px;padding:2px 10px;
@@ -300,7 +301,12 @@ button.danger{background:var(--bad);color:#fff;border-color:transparent}
     <span id="ttitle"></span>
     <div id="strip"></div>
     <span id="dirty" data-i18n="hdr_dirty" data-i18n-t="hdr_dirty_t">unsaved changes</span>
-    <button class="ctl" id="saveBtn" data-i18n="hdr_save" data-i18n-t="hdr_save_t">Save to flash</button>
+    <div class="top-actions">
+      <form method="post" action="/logout">
+        <button class="ctl" type="submit" data-i18n="hdr_logout">Log out</button>
+      </form>
+      <button class="ctl" id="saveBtn" data-i18n="hdr_save" data-i18n-t="hdr_save_t">Save to flash</button>
+    </div>
   </header>
 
   <main>
@@ -330,7 +336,7 @@ button.danger{background:var(--bad);color:#fff;border-color:transparent}
     <section class="tab" id="tab-ports">
       <div class="card"><h2 data-i18n="pt_title">Port configuration</h2>
         <div class="scrollx"><table class="t" id="ptable">
-          <thead><tr><th data-i18n="c_port">Port</th><th data-i18n="c_name">Name</th><th data-i18n="c_link">Link</th><th data-i18n="pt_conn">Devices learned</th><th data-i18n="pt_speed">Speed</th><th data-i18n="c_enabled">Enabled</th><th data-i18n="pt_mtu">MTU</th><th></th></tr></thead>
+          <thead><tr><th data-i18n="c_port">Port</th><th data-i18n="c_name">Name</th><th data-i18n="c_link">Link</th><th data-i18n="pt_conn">Devices learned</th><th data-i18n="pt_speed">Speed</th><th data-i18n="c_enabled">Enabled</th><th data-i18n="pt_mtu">MTU</th><th scope="col">PoE</th><th></th></tr></thead>
           <tbody></tbody></table></div>
         <p class="small mut" style="margin-top:8px" data-i18n="pt_sfp_note">SFP speed is set per slot and is not saved in the startup config.</p>
       </div>
@@ -619,7 +625,10 @@ button.danger{background:var(--bad);color:#fff;border-color:transparent}
           <input class="in" id="sy-sysport" style="width:64px" type="number" min="1" max="65535"></div>
         <label class="row" style="justify-content:space-between"><span data-i18n="sy_sesstmo">Session timeout (s)</span>
           <input class="in" id="sy-sesstmo" style="width:80px" type="number" min="1" max="65535"></label>
-        <p class="small mut" data-i18n="sy_services_note">Service state reflects the startup config; runtime state is not readable.</p>
+        <p class="small mut" data-i18n="sy_services_note">The Syslog switch reflects the startup config.</p>
+        <label class="row" style="justify-content:space-between"><span>Telnet</span>
+          <span class="switch"><input type="checkbox" id="sy-telnet" disabled><i></i></span></label>
+        <p class="small mut" data-i18n="sy_telnet_note">TCP port 23 uses the administrator password over an unencrypted connection.</p>
       </div>
     </section>
 
@@ -732,11 +741,38 @@ button.danger{background:var(--bad);color:#fff;border-color:transparent}
           <span class="small mut" style="align-self:center" data-i18n="sy_unknown_note">Unknown lines are highlighted before writing.</span>
         </div>
       </div>
+      <div style="display:flex;gap:10px;margin-top:14px;flex-wrap:wrap">
+        <button class="ctl" id="cfgbackup" data-i18n="sy_cfg_backup">Back up configuration</button>
+        <button class="ctl" id="cfgimport" data-i18n="sy_cfg_import">Import configuration</button>
+        <input type="file" id="cfgfile" accept=".txt,.cfg,.conf,text/plain" hidden>
+        <button class="ctl danger" id="cfgreset" data-i18n="sy_cfg_reset">Restore factory defaults</button>
+      </div>
     </section>
 
     <section class="tab system-tab" id="tab-system-maintenance">
       <div class="card dangerzone"><h2 data-i18n="sy_maint">Maintenance</h2>
         <button class="ctl danger" id="sy-reboot" data-i18n="sy_reboot">Reboot switch</button>
+      </div>
+      <div class="card"><h2 data-i18n="sy_reboot_schedule">Scheduled reboot</h2>
+        <fieldset id="reboot-settings" disabled style="border:0;min-width:0">
+          <label class="row"><span class="lb" data-i18n="sy_reboot_repeat">Repeat</span>
+            <select class="ctl" id="reboot-mode">
+              <option value="off" data-i18n="c_off">Off</option>
+              <option value="daily" data-i18n="sy_reboot_daily">Daily</option>
+              <option value="weekly" data-i18n="sy_reboot_weekly">Weekly</option>
+            </select>
+          </label>
+          <div id="reboot-weekdays" hidden>
+            <div id="reboot-days" role="group" aria-labelledby="reboot-days-label" style="display:flex;gap:12px;flex-wrap:wrap;margin:8px 0">
+              <span class="mut" id="reboot-days-label" data-i18n="sy_reboot_weekdays">Weekdays</span>
+            </div>
+          </div>
+          <label class="row"><span class="lb" data-i18n="sy_reboot_time">Local time</span>
+            <input id="reboot-time" type="time" step="1" value="00:00:00">
+          </label>
+          <button class="ctl pri" id="reboot-apply" data-i18n="c_apply">Apply</button>
+        </fieldset>
+        <p class="small mut" style="margin-top:8px" data-i18n="sy_reboot_schedule_note">Runs after the switch clock is synchronized. Save to Flash to keep the schedule after reboot.</p>
       </div>
     </section>
 
